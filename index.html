@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Квиз: Прокариоты (10 класс) — 20 вопросов</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#eaf6f0;
+      --bg2:#d9efe5;
+      --bg3:#c8eadb;
+
+      --card:#ffffffd9;
+      --cardSolid:#fff;
+
+      --text:#3f2f3a;
+      --muted:#6f5a67;
+
+      --accent:#4aa07a;
+      --accent2:#7bc9a2;
+
+      --good:#2fb07a;
+      --bad:#df6b6b;
+      --warn:#f1b84b;
+
+      --shadow: 0 22px 55px rgba(22, 50, 38, .18);
+      --r24: 24px;
+      --r18: 18px;
+
+      --line:#ece6ea;
+      --focus: 0 0 0 3px rgba(74,160,122,.25);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      overflow-x:hidden;
+      padding:16px;
+
+      /* Спокойный "лесной/природный" фон: градиенты + тонкий узор */
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(255,255,255,.70), transparent 60%),
+        radial-gradient(900px 500px at 80% 15%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(900px 700px at 55% 80%, rgba(74,160,122,.22), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .pattern{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.18;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='rgba(40,110,80,0.32)' stroke-width='2'%3E%3Cpath d='M80 420 l40-90 40 90z'/%3E%3Cpath d='M80 420 v30'/%3E%3Cpath d='M200 430 l50-120 50 120z'/%3E%3Cpath d='M200 430 v35'/%3E%3Cpath d='M340 420 l45-105 45 105z'/%3E%3Cpath d='M340 420 v32'/%3E%3Cpath d='M460 435 l30-70 30 70z'/%3E%3Cpath d='M460 435 v28'/%3E%3C/g%3E%3Cg fill='rgba(255,255,255,0.22)'%3E%3Ccircle cx='120' cy='140' r='6'/%3E%3Ccircle cx='380' cy='190' r='5'/%3E%3Ccircle cx='260' cy='70' r='4'/%3E%3Ccircle cx='70' cy='240' r='4'/%3E%3Ccircle cx='470' cy='110' r='4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:520px 520px;
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      display:grid;
+      gap:14px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:stretch;
+    }
+
+    .brand{
+      flex: 1 1 340px;
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.55);
+      border-radius: var(--r24);
+      box-shadow: var(--shadow);
+      padding:16px 18px;
+      backdrop-filter: blur(8px);
+    }
+    .brand h1{
+      margin:0;
+      font-size: clamp(18px, 3.2vw, 26px);
+      line-height:1.15;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size: clamp(13px, 2.4vw, 14.5px);
+    }
+
+    .stats{
+      flex: 1 1 420px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;
+    }
+
+    .stat{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.55);
+      border-radius: var(--r24);
+      box-shadow: var(--shadow);
+      padding:12px 14px;
+      backdrop-filter: blur(8px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:6px;
+      min-height:78px;
+    }
+    .stat .k{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size: 12.5px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      box-shadow: 0 0 0 3px rgba(74,160,122,.15);
+      flex:0 0 auto;
+    }
+    .stat .v{
+      font-size: clamp(16px, 3.2vw, 20px);
+      font-weight:800;
+    }
+
+    .panel{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.55);
+      border-radius: var(--r24);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      overflow:hidden;
+    }
+
+    .panelHeader{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(0,0,0,.06);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .progressWrap{
+      width:100%;
+      display:grid;
+      gap:8px;
+    }
+
+    .progressLine{
+      height:10px;
+      background: rgba(0,0,0,.08);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .progressFill{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width .35s ease;
+    }
+
+    .tiny{
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .content{
+      padding:16px;
+      display:grid;
+      gap:12px;
+    }
+
+    .cardQ{
+      background: var(--cardSolid);
+      border-radius: var(--r24);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 18px 35px rgba(0,0,0,.10);
+      padding: 16px;
+      display:grid;
+      gap:12px;
+    }
+
+    .qTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .qTop h2{
+      margin:0;
+      font-size: clamp(16px, 3.1vw, 20px);
+      line-height:1.25;
+      letter-spacing:.1px;
+      flex: 1 1 320px;
+    }
+    .tag{
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(74,160,122,.12);
+      border:1px solid rgba(74,160,122,.20);
+      color: #2f6a52;
+      font-size:12px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .answers{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:10px;
+    }
+    @media (max-width: 560px){
+      .answers{ grid-template-columns: 1fr; }
+    }
+
+    .ans{
+      border:1px solid rgba(0,0,0,.06);
+      background: #f1fbf6;
+      border-radius: 16px;
+      padding: 12px 12px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      user-select:none;
+    }
+    .ans:hover{ transform: translateY(-1px); }
+    .ans:focus{ outline:none; box-shadow: var(--focus); }
+
+    .bullet{
+      width:26px;height:26px;border-radius:50%;
+      display:grid;place-items:center;
+      background: rgba(74,160,122,.14);
+      border:1px solid rgba(74,160,122,.22);
+      color:#2f6a52;
+      font-weight:900;
+      flex:0 0 auto;
+      margin-top:1px;
+    }
+    .ans .t{
+      font-size: 14.5px;
+      line-height: 1.25;
+    }
+
+    .ans.correct{
+      background: rgba(47,176,122,.10);
+      border-color: rgba(47,176,122,.55);
+    }
+    .ans.wrong{
+      background: rgba(223,107,107,.10);
+      border-color: rgba(223,107,107,.55);
+    }
+    .ans.right{
+      border-style:dashed;
+      border-color: rgba(47,176,122,.75);
+    }
+
+    .feedback{
+      border-top:1px solid var(--line);
+      padding-top:12px;
+      display:none;
+      gap:10px;
+    }
+    .feedback.show{ display:grid; }
+
+    .pill{
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      width:fit-content;
+    }
+    .pill.ok{ background: rgba(47,176,122,.12); color:#256b50; border:1px solid rgba(47,176,122,.25); }
+    .pill.no{ background: rgba(223,107,107,.12); color:#7e2f2f; border:1px solid rgba(223,107,107,.25); }
+
+    .fbText{
+      color:var(--muted);
+      font-size: 13.5px;
+      line-height:1.35;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    button{
+      border:none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:active{ transform: translateY(1px); }
+    button:focus{ outline:none; box-shadow: var(--focus); }
+
+    .primary{
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      color:white;
+      box-shadow: 0 16px 28px rgba(74,160,122,.22);
+    }
+    .ghost{
+      background: rgba(255,255,255,.85);
+      border:1px solid rgba(0,0,0,.08);
+      color: var(--text);
+    }
+    .danger{
+      background: rgba(223,107,107,.12);
+      border:1px solid rgba(223,107,107,.28);
+      color: #8b2e2e;
+    }
+    button[disabled]{
+      opacity:.55;
+      cursor:not-allowed;
+      filter:saturate(.8);
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: 0 20px 45px rgba(0,0,0,.18);
+      border-radius: 999px;
+      padding: 12px 14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      max-width: min(720px, calc(100% - 28px));
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      backdrop-filter: blur(8px);
+      z-index: 50;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+    .toast .emo{
+      width:34px;height:34px;border-radius:50%;
+      display:grid;place-items:center;
+      background: rgba(74,160,122,.14);
+      border:1px solid rgba(74,160,122,.22);
+      flex:0 0 auto;
+    }
+    .toast .msg{
+      color:var(--text);
+      font-weight:800;
+      font-size: 13.5px;
+      line-height: 1.2;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .ans:hover{ transform:none; }
+      button{ transition:none; }
+      .toast{ transition:none; }
+      .progressFill{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pattern" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1>🦠 Квиз по теме «Прокариоты» (10 класс)</h1>
+        <p>20 вопросов: сначала проще, потом сложнее. После каждого ответа — подсветка и объяснение. Баллы считаются 😉</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k"><span class="dot"></span>Прогресс</div>
+          <div class="v" id="stProgress">1 / 20</div>
+        </div>
+        <div class="stat">
+          <div class="k"><span class="dot"></span>Правильно</div>
+          <div class="v" id="stRight">0</div>
+        </div>
+        <div class="stat">
+          <div class="k"><span class="dot"></span>Неправильно</div>
+          <div class="v" id="stWrong">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panelHeader">
+        <div class="progressWrap">
+          <div class="progressLine" aria-label="Прогресс">
+            <div class="progressFill" id="progressFill"></div>
+          </div>
+          <div class="tiny" id="tinyLine">Вопрос 1 из 20 • Начинаем с базы</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="cardQ">
+          <div class="qTop">
+            <h2 id="qText">…</h2>
+            <div class="tag" id="qTag">Уровень: проще</div>
+          </div>
+
+          <div class="answers" id="answers"></div>
+
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+
+          <div class="actions">
+            <div class="btnRow">
+              <button class="primary" id="btnNext" disabled>Дальше</button>
+              <button class="ghost" id="btnAgain">Ещё раз (сначала)</button>
+            </div>
+            <div class="btnRow">
+              <button class="ghost" id="btnShowExplain">Показать объяснение</button>
+              <button class="danger" id="btnResetScore">Сбросить счёт</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="emo" id="toastEmo">🌿</div>
+    <div class="msg" id="toastMsg">…</div>
+  </div>
+
+<script>
+(function(){
+  // Вопросы составлены по материалу документа "Прокариоты"
+  // Усложнение: 1–7 проще, 8–14 средне, 15–20 сложнее (с примерами/причинностью)
+  const QUESTIONS = [
+    // ПРОЩЕ
+    {
+      level: "проще",
+      q: "Прокариоты — это организмы, у которых…",
+      a: ["нет оформленного ядра", "есть ядро и хромосомы как у растений", "есть только одна вакуоль", "есть мембранные органоиды, но мало"],
+      c: 0,
+      e: "Главный признак прокариот — отсутствие оформленного ядра. ДНК находится в области нуклеоида."
+    },
+    {
+      level: "проще",
+      q: "Как называется область, где у бактерий находится основная ДНК?",
+      a: ["Нуклеоид", "Ядрышко", "Хлоропласт", "Аппарат Гольджи"],
+      c: 0,
+      e: "У бактерий основная ДНК — кольцевая — находится в нуклеоиде (без ядерной оболочки)."
+    },
+    {
+      level: "проще",
+      q: "Какая форма ДНК характерна для большинства бактерий?",
+      a: ["Кольцевая", "Только линейная", "Только в виде РНК", "ДНК отсутствует"],
+      c: 0,
+      e: "Для бактерий типична кольцевая ДНК в нуклеоиде."
+    },
+    {
+      level: "проще",
+      q: "Плазмиды — это…",
+      a: ["маленькие кольцевые молекулы ДНК", "мембранные органоиды", "части клеточной стенки", "вид бактерий"],
+      c: 0,
+      e: "Плазмиды — небольшие кольцевые ДНК, которые могут передаваться и содержать полезные гены."
+    },
+    {
+      level: "проще",
+      q: "Из какого вещества чаще всего состоит клеточная стенка бактерий?",
+      a: ["Муреин", "Целлюлоза", "Хитин", "Кератин"],
+      c: 0,
+      e: "Клеточная стенка бактерий обычно содержит муреин (пептидогликан)."
+    },
+    {
+      level: "проще",
+      q: "Какие органоиды есть у бактерий точно?",
+      a: ["Рибосомы", "Митохондрии", "Лизосомы", "ЭПС"],
+      c: 0,
+      e: "У прокариот нет мембранных органоидов, но рибосомы есть — они обеспечивают синтез белка."
+    },
+    {
+      level: "проще",
+      q: "Типичный размер бактериальной клетки чаще всего…",
+      a: ["до 10 мкм", "50–100 мкм", "1–2 мм", "10–20 см"],
+      c: 0,
+      e: "Большинство бактерий очень малы — обычно до 10 мкм (есть редкие исключения)."
+    },
+
+    // СРЕДНЕ
+    {
+      level: "средне",
+      q: "Пили у бактерий нужны в основном для…",
+      a: ["контакта между клетками или прикрепления к субстрату", "фотосинтеза", "дыхания в митохондриях", "образования спор для размножения"],
+      c: 0,
+      e: "Пили — белковые цилиндры: помогают прикрепляться и участвуют в контактах между клетками."
+    },
+    {
+      level: "средне",
+      q: "Слизистая капсула бактерий чаще всего выполняет функцию…",
+      a: ["защитную", "создания кислорода", "движения", "синтеза белка"],
+      c: 0,
+      e: "Капсула помогает защищаться (например, от высыхания и факторов среды)."
+    },
+    {
+      level: "средне",
+      q: "Жгутики бактерий нужны главным образом для…",
+      a: ["движения", "переваривания пищи", "запаса крахмала", "деления ядра"],
+      c: 0,
+      e: "Жгутики обеспечивают движение бактерий в среде."
+    },
+    {
+      level: "средне",
+      q: "Бактериальная спора — это…",
+      a: ["плотная защитная оболочка вокруг содержимого клетки", "способ полового размножения", "часть рибосомы", "клеточный сок"],
+      c: 0,
+      e: "Спора у бактерий — защитная структура, помогающая пережить неблагоприятные условия."
+    },
+    {
+      level: "средне",
+      q: "Верное утверждение о бактериальных спорах:",
+      a: ["Споры нужны для переживания неблагоприятных условий, а не для размножения", "Споры образуются только для увеличения численности", "Споры есть у всех бактерий", "Споры — это органоиды дыхания"],
+      c: 0,
+      e: "Важный момент: бактериальные споры — это защита, а не размножение."
+    },
+    {
+      level: "средне",
+      q: "Как называется размножение бактерий, при котором клетка делится на две дочерние?",
+      a: ["Бинарное деление", "Мейоз", "Почкование ядра", "Оплодотворение"],
+      c: 0,
+      e: "Бактерии размножаются в основном бинарным делением: ДНК копируется, затем клетка делится перетяжкой."
+    },
+    {
+      level: "средне",
+      q: "Половой процесс у бактерий чаще всего описывают как…",
+      a: ["конъюгацию (обмен генетическим материалом с помощью плазмид)", "опыление", "двойное оплодотворение", "партеногенез"],
+      c: 0,
+      e: "Конъюгация — обмен генетическим материалом, часто с участием плазмид."
+    },
+
+    // СЛОЖНЕЕ
+    {
+      level: "сложнее",
+      q: "Какая группа бактерий чаще относится к редуцентам в экосистемах?",
+      a: ["Аэробные", "Цианобактерии", "Паразитические", "Только симбионты"],
+      c: 0,
+      e: "Аэробные бактерии часто выступают редуцентами: разлагают органику в присутствии кислорода."
+    },
+    {
+      level: "сложнее",
+      q: "Анаэробные бактерии в тексте связаны с…",
+      a: ["микрофлорой кишечника человека", "фотосинтезом в листьях", "работой митохондрий", "образованием пыльцы"],
+      c: 0,
+      e: "Анаэробы могут жить без кислорода; часть микрофлоры кишечника — анаэробные бактерии."
+    },
+    {
+      level: "сложнее",
+      q: "Хемосинтетики — это бактерии, которые получают энергию…",
+      a: ["из химических реакций (окисления веществ)", "только из солнечного света", "только из готовой органики", "из деления ядра"],
+      c: 0,
+      e: "Хемосинтетики (хемоавтотрофы) получают энергию из химических реакций, например, нитрифицирующие бактерии."
+    },
+    {
+      level: "сложнее",
+      q: "К каким автотрофам относятся цианобактерии?",
+      a: ["Фотоавтотрофы (фотосинтетики)", "Хемоавтотрофы", "Гетеротрофы-паразиты", "Редуценты-анаэробы"],
+      c: 0,
+      e: "Цианобактерии — фотосинтетики, то есть фотоавтотрофы."
+    },
+    {
+      level: "сложнее",
+      q: "Почему цианобактерии считают важными в истории жизни на Земле?",
+      a: ["Они способствовали накоплению кислорода и образованию озонового слоя", "Они первые создали ядро у клеток", "Они превратили бактерий в животных", "Они отменили радиацию"],
+      c: 0,
+      e: "Их фотосинтез увеличил кислород в атмосфере, что связано с озоновым слоем и развитием аэробного дыхания."
+    },
+    {
+      level: "сложнее",
+      q: "Кто из перечисленных — пример паразитических бактерий (из материала)?",
+      a: ["Холерный вибрион и столбнячная палочка", "Клубеньковые бактерии", "Бактерии брожения", "Цианобактерии"],
+      c: 0,
+      e: "Паразиты — болезнетворные формы, пример: холерный вибрион, столбнячная палочка."
+    },
+    {
+      level: "сложнее",
+      q: "Клубеньковые бактерии на корнях бобовых — это пример…",
+      a: ["симбионтов (азотфиксирующих)", "паразитов", "бактерий гниения", "только фотосинтетиков"],
+      c: 0,
+      e: "Клубеньковые бактерии живут в симбиозе и фиксируют атмосферный азот."
+    },
+    {
+      level: "сложнее",
+      q: "Пастеризация по материалу — это…",
+      a: ["нагревание до ~60°C на 30–60 минут для уничтожения бактерий", "нагревание выше 120°C для уничтожения всех бактерий и спор", "заморозка до -80°C", "облучение только радиацией"],
+      c: 0,
+      e: "Пастеризация — мягкое нагревание (около 60°C, 30–60 минут), убивает бактерии, но не всегда споры."
+    },
+    {
+      level: "сложнее",
+      q: "Стерилизация по материалу — это…",
+      a: ["уничтожение всех бактерий и их спор при температуре >120°C", "просто проветривание", "мытьё водой", "подсветка фонариком"],
+      c: 0,
+      e: "Стерилизация уничтожает и бактерии, и их споры (обычно при температуре более 120°C)."
+    }
+  ];
+
+  // UI elements
+  const el = (id)=>document.getElementById(id);
+  const stProgress = el("stProgress");
+  const stRight = el("stRight");
+  const stWrong = el("stWrong");
+  const progressFill = el("progressFill");
+  const tinyLine = el("tinyLine");
+
+  const qText = el("qText");
+  const qTag = el("qTag");
+  const answers = el("answers");
+  const feedback = el("feedback");
+
+  const btnNext = el("btnNext");
+  const btnAgain = el("btnAgain");
+  const btnShowExplain = el("btnShowExplain");
+  const btnResetScore = el("btnResetScore");
+
+  const toast = el("toast");
+  const toastEmo = el("toastEmo");
+  const toastMsg = el("toastMsg");
+
+  // state
+  let i = 0;
+  let right = 0;
+  let wrong = 0;
+  let locked = false;       // answered current?
+  let lastExplain = "";     // for "Показать объяснение"
+
+  function showToast(emo, msg){
+    toastEmo.textContent = emo;
+    toastMsg.textContent = msg;
+    toast.classList.add("show");
+    window.clearTimeout(showToast._t);
+    showToast._t = window.setTimeout(()=>toast.classList.remove("show"), 1700);
+  }
+
+  function updateStats(){
+    stProgress.textContent = `${i+1} / ${QUESTIONS.length}`;
+    stRight.textContent = String(right);
+    stWrong.textContent = String(wrong);
+    progressFill.style.width = `${(i/QUESTIONS.length)*100}%`;
+
+    const lvl = QUESTIONS[i]?.level || "—";
+    const stage =
+      i < 7 ? "Начинаем с базы" :
+      i < 14 ? "Пошли связи и функции" :
+      "Финиш: чуть сложнее";
+
+    tinyLine.textContent = `Вопрос ${i+1} из ${QUESTIONS.length} • ${stage}`;
+    qTag.textContent = `Уровень: ${lvl}`;
+  }
+
+  function clearFeedback(){
+    feedback.classList.remove("show");
+    feedback.innerHTML = "";
+  }
+
+  function render(){
+    locked = false;
+    btnNext.disabled = true;
+    clearFeedback();
+
+    updateStats();
+
+    const q = QUESTIONS[i];
+    qText.textContent = q.q;
+    lastExplain = q.e;
+
+    answers.innerHTML = "";
+    q.a.forEach((txt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ans";
+      btn.setAttribute("data-idx", String(idx));
+      btn.setAttribute("aria-label", `Ответ: ${txt}`);
+
+      const bullet = document.createElement("div");
+      bullet.className = "bullet";
+      bullet.textContent = String.fromCharCode(65 + idx); // A B C D
+
+      const t = document.createElement("div");
+      t.className = "t";
+      t.textContent = txt;
+
+      btn.appendChild(bullet);
+      btn.appendChild(t);
+
+      btn.addEventListener("click", () => choose(idx));
+      answers.appendChild(btn);
+    });
+
+    if(i === 0){
+      showToast("🧠", "Сначала проще. Дальше будет интереснее 🙂");
+    }
+  }
+
+  function buildFeedback(ok, explain){
+    const pill = document.createElement("div");
+    pill.className = "pill " + (ok ? "ok" : "no");
+    pill.textContent = ok ? "✅ Верно" : "❌ Неверно";
+
+    const text = document.createElement("div");
+    text.className = "fbText";
+    text.textContent = explain;
+
+    feedback.innerHTML = "";
+    feedback.appendChild(pill);
+    feedback.appendChild(text);
+    feedback.classList.add("show");
+  }
+
+  function choose(choiceIdx){
+    if(locked) return;
+
+    locked = true;
+    const q = QUESTIONS[i];
+    const all = Array.from(answers.querySelectorAll(".ans"));
+    all.forEach(b => b.disabled = true);
+
+    const chosen = all[choiceIdx];
+    const correct = all[q.c];
+
+    if(choiceIdx === q.c){
+      right++;
+      chosen.classList.add("correct");
+      showToast("🌿", "Отлично! +1 правильно");
+      buildFeedback(true, q.e);
+    }else{
+      wrong++;
+      chosen.classList.add("wrong");
+      correct.classList.add("right");
+      showToast("🧩", "Ничего! Сейчас разберёмся 🙂");
+      buildFeedback(false, q.e);
+    }
+
+    // stats update
+    stRight.textContent = String(right);
+    stWrong.textContent = String(wrong);
+
+    // allow next
+    btnNext.disabled = false;
+
+    // progress bar at answered step feels nicer if we “advance visually” a bit
+    progressFill.style.width = `${((i+1)/QUESTIONS.length)*100}%`;
+  }
+
+  function next(){
+    if(!locked){
+      showToast("👀", "Сначала выбери ответ, потом — «Дальше»");
+      return;
+    }
+    if(i < QUESTIONS.length - 1){
+      i++;
+      render();
+    }else{
+      finish();
+    }
+  }
+
+  function finish(){
+    // final screen
+    qText.textContent = "🏁 Квиз завершён!";
+    qTag.textContent = "Итог";
+
+    answers.innerHTML = "";
+
+    const total = QUESTIONS.length;
+    const scoreLine = document.createElement("div");
+    scoreLine.className = "fbText";
+    scoreLine.innerHTML = `
+      Ты ответил(а) <b>${right}</b> правильно и <b>${wrong}</b> неправильно (из ${total}).<br><br>
+      ${right >= 17 ? "🔥 Очень уверенно! Можно идти на контрольную." :
+        right >= 12 ? "🙂 Хороший уровень. Ещё пару повторов — и будет отлично." :
+        "🌱 Нормально для старта. Перепройди — и станет заметно лучше."}
+      <br><br>
+      Нажми <b>«Ещё раз (сначала)»</b>, чтобы пройти заново.
+    `;
+
+    clearFeedback();
+    feedback.appendChild(scoreLine);
+    feedback.classList.add("show");
+
+    btnNext.disabled = true;
+    progressFill.style.width = "100%";
+    showToast("🏆", "Готово! Итог посчитан 🙂");
+  }
+
+  function restartAll(){
+    i = 0;
+    right = 0;
+    wrong = 0;
+    locked = false;
+    progressFill.style.width = "0%";
+    render();
+    showToast("🌲", "Начали заново! Сейчас будет лучше 🙂");
+  }
+
+  function showExplain(){
+    if(!lastExplain){
+      showToast("💡", "Объяснение появится после выбора ответа 🙂");
+      return;
+    }
+    // Показываем объяснение даже если ученик хочет перечитать
+    if(!feedback.classList.contains("show")){
+      buildFeedback(true, lastExplain);
+      showToast("📌", "Пояснение показано");
+    }else{
+      // если уже есть — просто тост
+      showToast("📌", "Пояснение уже на экране");
+    }
+  }
+
+  function resetScore(){
+    right = 0;
+    wrong = 0;
+    stRight.textContent = "0";
+    stWrong.textContent = "0";
+    showToast("🧼", "Счёт сброшен (вопрос остаётся тем же)");
+  }
+
+  // listeners
+  btnNext.addEventListener("click", next);
+  btnAgain.addEventListener("click", restartAll);
+  btnShowExplain.addEventListener("click", showExplain);
+  btnResetScore.addEventListener("click", resetScore);
+
+  // start
+  render();
+})();
+</script>
+</body>
+</html>
